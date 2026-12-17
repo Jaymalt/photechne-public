@@ -17,4 +17,8 @@ Divide total wait by three for the average. CAB wins among the two feasible sche
 
 Download [check.py](check.py) and run `python3 check.py` with Python 3.8 or later. No packages are required. Change `deadline` to 40 and rerun. ACB becomes feasible and saves 20 total minutes relative to CAB. Set it to 25 to see what happens when every order misses pickup.
 
+![ACB finishes C at 12:40 and CAB at 12:30. Both meet the later pickup.](brand/later.svg)
+
+[Watch both schedules with the 12:40 deadline](brand/later.gif)
+
 [Return to the experiment](README.md)

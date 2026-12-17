@@ -1,3 +1,5 @@
+![PHOTECHNE · One instrument, three tests. Which order meets the deadline?](brand/hero.jpg)
+
 # PHOTECHNE · Scheduling optimization in Python
 
 **Which lab test should run first?** Compare all six schedules for one instrument and see why minimizing average wait can miss a deadline.
@@ -17,6 +19,8 @@ A shared lab instrument runs one test at a time. All three samples are ready at 
 **Which plan would you put on the lab door?**
 
 ![Two schedules from noon to 1 pm. A then B then C misses the courier by 30 minutes. C then A then B meets the deadline.](schedule.svg)
+
+[Watch the clock advance to the 12:30 pickup](brand/schedule.gif) · [Compare a later pickup](orders.md#try-a-later-pickup)
 
 <details>
 <summary><strong>Check the answer and the tradeoff</strong></summary>
@@ -55,6 +59,8 @@ Suppose the courier needs five minutes to pack the result. Even a noon start is 
 
 That distinction guides three projects in development.
 
+![LASER, Crucible and AUTOGLYPT](brand/family.svg)
+
 | Project | Question |
 | --- | --- |
 | LASER | Which plan meets the constraints, and what would need to change if none can? |
@@ -68,3 +74,5 @@ This example is a standalone teaching exercise. It makes no claim about product 
 We’re looking for examples from research, engineering and everyday operations where the choice of metric changes the answer. [Open a public issue](https://github.com/Jaymalt/photechne-public/issues/new?template=case.yml) with a few invented numbers, one constraint and the decision you face. Please leave out names, private records and proprietary data.
 
 Watch this repository for new examples or [follow Jesse on GitHub](https://github.com/Jaymalt).
+
+[PHOTECHNE visual identity and media kit](brand/README.md)
