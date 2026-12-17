@@ -2,6 +2,10 @@
 
 # PHOTECHNE · Scheduling optimization in Python
 
+**[Play the two-minute scheduling challenge →](https://jaymalt.github.io/photechne-public/)**
+
+No installation or sign-in required. Change a test duration, predict the best order and compare all six. [Discuss your strategy](https://github.com/Jaymalt/photechne-public/discussions/1) or [share a calculation](https://github.com/Jaymalt/photechne-public/issues/new?template=result.yml) on GitHub. Both are optional and public.
+
 **Which lab test should run first?** Compare all six schedules for one instrument and see why minimizing average wait can miss a deadline.
 
 [Try it by hand](#one-instrument-three-tests) · [Run Python](#run-the-example) · [Share a case](https://github.com/Jaymalt/photechne-public/issues/new?template=case.yml)
