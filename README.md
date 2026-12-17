@@ -51,6 +51,12 @@ The final line should read `Best feasible order: CAB`. On a phone? [Check the si
 
 Change `deadline = 30` to `deadline = 40` in [check.py](check.py) and run it again. Predict which test can move ahead of C before you [check the answer](orders.md#try-a-later-pickup).
 
+### Try your own schedule
+
+Change one or more test durations in `duration` or on paper. Keep C as the only test with a deadline. Add the three finish times measured from noon. Which order gives the smallest sum while meeting the deadline?
+
+[Share your result and reasoning](https://github.com/Jaymalt/photechne-public/issues/new?template=result.yml) using invented times. Reporting is optional and public. We use these reports to improve the example and count distinct participants. The script runs locally without sending data.
+
 [Report a calculation or reproduction problem](https://github.com/Jaymalt/photechne-public/issues/new?template=check.yml)
 
 ## What would change your answer?
