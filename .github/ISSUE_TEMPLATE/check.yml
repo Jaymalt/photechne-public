@@ -1,0 +1,30 @@
+name: Report a calculation or reproduction problem
+description: Show where the schedule, explanation or Python output differs from your check.
+title: "[Check] "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Use invented inputs. Remove names, paths, confidential information and credentials.
+  - type: dropdown
+    id: route
+    attributes:
+      label: How did you check the example?
+      options:
+        - By hand
+        - Python
+        - Another method
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Which inputs and steps reproduce the problem?
+      placeholder: Include the deadline in minutes and any change to the test durations.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+    validations:
+      required: true

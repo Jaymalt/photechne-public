@@ -1,8 +1,8 @@
-# PHOTECHNE
+# PHOTECHNE · Scheduling optimization in Python
 
-**Experiments in planning, verification and scientific computing.**
+**Which lab test should run first?** Compare all six schedules for one instrument and see why minimizing average wait can miss a deadline.
 
-Can you spot the flaw in a plan that finishes every job in the same amount of total time as its alternatives? Try this example before you look at the answer.
+[Try it by hand](#one-instrument-three-tests) · [Run Python](#run-the-example) · [Share a case](https://github.com/Jaymalt/photechne-public/issues/new?template=case.yml)
 
 ## One instrument, three tests
 
@@ -29,7 +29,25 @@ C takes the entire half hour before pickup. It must go first. Of the two remaini
 
 </details>
 
-[Check every possible order](orders.md) · [Run the example in Python](check.py) · [Challenge an assumption](https://github.com/Jaymalt/photechne-public/issues/new/choose)
+[Check every possible order](orders.md) · [View the Python source](check.py) · [Challenge an assumption](https://github.com/Jaymalt/photechne-public/issues/new?template=case.yml)
+
+## Run the example
+
+With Git and Python 3.8+ installed, run these commands in a terminal. No extra packages or account required.
+
+```sh
+git clone https://github.com/Jaymalt/photechne-public.git
+cd photechne-public
+python3 check.py
+```
+
+The final line should read `Best feasible order: CAB`. On a phone? [Check the six rows without installing anything](orders.md).
+
+### What if pickup moves to 12:40?
+
+Change `deadline = 30` to `deadline = 40` in [check.py](check.py) and run it again. Predict which test can move ahead of C before you [check the answer](orders.md#try-a-later-pickup).
+
+[Report a calculation or reproduction problem](https://github.com/Jaymalt/photechne-public/issues/new?template=check.yml)
 
 ## What would change your answer?
 
@@ -47,6 +65,6 @@ This example is a standalone teaching exercise. It makes no claim about product 
 
 ## Bring a case
 
-We’re looking for examples from research, engineering and everyday operations where the choice of metric changes the answer. [Open a public issue](https://github.com/Jaymalt/photechne-public/issues/new/choose) with a few invented numbers, one constraint and the decision you face. Please leave out names, private records and proprietary data.
+We’re looking for examples from research, engineering and everyday operations where the choice of metric changes the answer. [Open a public issue](https://github.com/Jaymalt/photechne-public/issues/new?template=case.yml) with a few invented numbers, one constraint and the decision you face. Please leave out names, private records and proprietary data.
 
 Watch this repository for new examples or [follow Jesse on GitHub](https://github.com/Jaymalt).
