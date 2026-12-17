@@ -1,0 +1,23 @@
+name: Share a decision problem
+description: Suggest an example or challenge a published calculation.
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Use invented data and omit identifying or confidential information.
+  - type: textarea
+    id: decision
+    attributes:
+      label: What decision or calculation should we check?
+      placeholder: What changes if the instrument needs five minutes between tests?
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: What numbers and constraints matter?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What result do you expect, and why?
