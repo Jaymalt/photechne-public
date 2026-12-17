@@ -1,0 +1,50 @@
+name: Share a scheduling result
+description: Show what happened when you changed the lab example. Participation is optional.
+title: "[Lab] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public, including your GitHub username. Use fictional minutes only. Please omit names, files and private details. You can run the example without reporting anything. We review results to improve the exercise and count distinct participants in aggregate.
+  - type: dropdown
+    id: method
+    attributes:
+      label: How did you try the example?
+      options:
+        - By hand
+        - Python
+        - Another calculation
+    validations:
+      required: true
+  - type: input
+    id: inputs
+    attributes:
+      label: Minutes for A, B, C and the deadline from noon
+      description: Change at least one duration. Use four positive whole numbers up to 120, separated by commas.
+      placeholder: "15, 20, 30, 45"
+    validations:
+      required: true
+  - type: input
+    id: order
+    attributes:
+      label: Which feasible order gave the smallest total wait? Enter NONE if no order worked.
+      placeholder: "Three letters or NONE"
+    validations:
+      required: true
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: How did you check it?
+      description: Give the finish times and total wait, or explain why the deadline is impossible. What surprised you?
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where did you find the example?
+      options:
+        - GitHub
+        - Web search
+        - AI assistant
+        - Shared link
+        - Other or prefer not to say
