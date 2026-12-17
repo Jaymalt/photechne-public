@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'"><meta name="description" content="Try a two-minute single-machine scheduling puzzle. Compare all six orders, minimize average wait and meet a hard deadline."><title>Two-minute scheduling challenge • PHOTECHNE</title>
+<style>
+*{box-sizing:border-box}body{background:#060e19;color:#f3f7fb;font:17px/1.5 system-ui;margin:auto;padding:28px 5%;max-width:860px}small{letter-spacing:.15em;color:#c2fa54;font-weight:bold}h1{font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.04em;margin:20px 0}p{color:#c7d6e7}a{color:#63daea}main{background:#101f31;border-radius:16px;padding:5%;margin:24px 0}.line{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}input,button,select{font:inherit;color:inherit;padding:10px 6px;background:#192e48;border:1px solid #52677f;border-radius:6px;width:100%;min-width:0}label{min-width:0;font-size:15px}button{cursor:pointer;font-weight:bold;background:#c2fa54;color:#06111a;margin-top:15px}select{margin-top:4px}.bar{display:flex;height:46px;position:relative;margin:22px 0 10px}.bar b{display:grid;place-items:center;color:#060e19;overflow:hidden;border-right:1px solid #060e19}i{position:absolute;height:64px;width:3px;background:#c2fa54;top:-9px;box-shadow:0 0 0 1px #060e19}summary{cursor:pointer;color:#c2fa54}table{width:100%;text-align:left;font-size:15px}td{border-bottom:1px solid #374a62;padding:7px 0}h2{font-size:22px}footer{font-size:14px}#status{overflow-wrap:anywhere}
+</style>
+<small>PHOTECHNE / TWO-MINUTE CHALLENGE</small>
+<h1>Can you beat the courier?</h1>
+<p>One lab instrument. Three tests. Start at noon and run each test once without breaks. C must finish by pickup. Which order gives the shortest average wait for results?</p>
+<main><strong>Make this case your own</strong><p>Predict an order, then change a test time to see when your answer changes. All numbers are whole minutes from 1 to 120. Pickup is minutes after noon.</p>
+<div class="line"><label>Test A<input type=number min=1 max=120 value=15 required></label><label>Test B<input type=number min=1 max=120 value=20 required></label><label>Test C<input type=number min=1 max=120 value=30 required></label><label>Pickup<input type=number min=1 max=120 value=45 required></label></div>
+<p><label>Your prediction<select><option>ABC</option><option>ACB</option><option>BAC</option><option>BCA</option><option>CAB</option><option>CBA</option><option value="NONE">No feasible order</option></select></label></p>
+<button>Check my schedule</button><section id="status" aria-live="polite"></section></main>
+<footer><a href="https://github.com/Jaymalt/photechne-public" rel="noreferrer">Explore the original Python example</a><p>This page calculates in your browser. The challenge sends no answers or analytics. Sharing is optional. GitHub issues and usernames are public. Use invented times only.</p></footer>
+<script>
+const $=s=>document.querySelector(s),output=$('#status'),fields=[...document.querySelectorAll('input')];
+document.oninput=()=>output.replaceChildren();
+$('button').onclick=()=>{
+ if(!fields.every(f=>f.reportValidity()))return;
+ let [A,B,C,d]=fields.map(f=>f.valueAsNumber),m={A,B,C},guess=$('select').value;
+ const rows=['ABC','ACB','BAC','BCA','CAB','CBA'].map(k=>{
+ let t=0,c=0,end=Array.from(k,l=>{t+=m[l];if(l==='C')c=t;return t});return {k,end,c,w:end.reduce((a,b)=>a+b),ok:c<=d}})
+ let possible=rows.filter(r=>r.ok).sort((a,b)=>a.w-b.w),best=possible[0],win=possible.filter(r=>r.w===best.w).map(r=>r.k),correct=best?win.includes(guess):guess==='NONE';
+ const shown=rows.find(r=>r.k===guess)||best||rows[4],colors={A:'#c7d6e7',B:'#63daea',C:'#ffca70'},span=Math.max(A+B+C,d);
+ output.innerHTML='<h2>'+(correct?'Correct. ':'Try again. ')+(best?win.join(' or ')+' minimizes the wait.':'No order works.')+'</h2><p>'+(best?'Best total wait is '+best.w+' minutes. Divide by three for an average of '+Number((best.w/3).toFixed(2))+' minutes.':'C alone needs '+C+' minutes. Pickup is '+(C-d)+' minutes too early.')+'</p><div class="bar" aria-hidden="true">'+[...shown.k].map(l=>'<b style="width:'+100*m[l]/span+'%;background:'+colors[l]+'">'+l+'</b>').join('')+'<i style="left:'+100*d/span+'%"></i></div><p>'+(guess==='NONE'?'Example order ':'Your order ')+shown.k+' finishes C at minute '+shown.c+'. The green line marks pickup at minute '+d+'.</p><details><summary>Compare all six orders</summary><table><tr><th>Order</th><th>Finish times</th><th>Sum</th><th>Fits?</th></tr>'+rows.map(r=>'<tr><td>'+r.k+'</td><td>'+r.end.join(', ')+'</td><td>'+r.w+'</td><td>'+(r.ok?'Yes':'No')+'</td></tr>').join('')+'</table></details><p>Try changing a duration. What made the answer change? Share your own times and explain how you checked the answer.</p><a rel="noreferrer" href="https://github.com/Jaymalt/photechne-public/issues/new?template=result.yml">Share your reasoning on GitHub (public)</a>';
+}
+</script></html>
